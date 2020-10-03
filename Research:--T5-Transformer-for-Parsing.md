@@ -1,4 +1,4 @@
-The existing amrlib uses a T5 transformer model for text generation.  This can be trained in reverse to parse and existing sentence into a graph.  Doing so yields the following results on LDC2020T02
+The existing amrlib uses a T5 transformer model for text generation.  This can be trained in reverse to parse an existing sentence into a graph. Doing so yields the following results on LDC2020T02
 ```
 7 sents were clipped during tokenization
 241 bad generated graphs out of 1891 = 12.7%
