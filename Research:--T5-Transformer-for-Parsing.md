@@ -17,3 +17,13 @@ While this shows as a very promising the issue of poorly formed graphs would nee
 * Modify the T5 beam search to reject improperly formed graphs
    - Simple approach would be to generate multiple graphs and discard any that don't parse
    - More complicated would be to dig into the beam search code and insert rules that enforce proper graph formatting.
+
+Note that by setting the `beam_size/num_ret_seq = 16` and then choosing the best graph that does decode, yields...
+```
+Loaded  1,898 entries
+Skipped     7 clipped graphs
+Skipped    84 entries that do not decode
+Saved   1,807 entries after filtering or 95.2%
+SMATCH -> P: 0.836,  R: 0.810,  F: 0.823
+```
+So the number of bad graphs can be reduced to about 5%, however the generation time goes up by a factor of 16X because of the large beam size.
