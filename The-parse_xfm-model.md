@@ -1,0 +1,1 @@
+The parse_xfm model is a sequence-to-sequence style transformer model, trained to convert an English sentence to an AMR graph.
