@@ -3,7 +3,7 @@ The amrlib `parse_xfm` module is designed to train and then run inference on seq
 
 There is no technical paper on the models other than this wiki. For specifics on how to use the code see [ReadTheDocs/training](https://amrlib.readthedocs.io/en/latest/training/). 
 
-### Process
+### The Parsing Process
 Sequence to Sequence (aka encoder-decoder) transformers models are often used for translating from one language to another. Here we can take advantage of them to translate from an English sentence to a text string version of an AMR graph. There is very little that is AMR specific to the process. We are simply taking a pretrained transformer and fine-tuning it to translate from English to AMR, the same way you would fine-tune one to translate from English to German.
 
 The only thing that is specific to AMR, is the way that the graphs are converted to a text string. The AMR corpus itself has the graphs represented as strings and in theory, this format could be used directly. However, it turns out that the corpus format is a little complicated and simplifying it a bit leads to better outcomes. The format amrlib uses is very close to the original but removes extra spaces, linefeeds and changes the way enumerations are represented. When serializing the graphs it does a depth-first recursion which, I believe, is the way they are serialized for the corpus. If you want to know more, feel free to look at the code at [penman_serializer.py](https://github.com/bjascob/amrlib/blob/master/amrlib/models/parse_xfm/penman_serializer.py).
@@ -26,5 +26,17 @@ The majority of recent papers I see on new parse models tend to be transformer b
 
 Older models such as parse-gsii often use a transition based parsing method that is not (fully) transformer based. IBM appears to have a recent model is based on transition parsing.
 
+### Parsing Paragraphs vs Sentences
+The AMR-3 corpus that these models are trained on is mostly shorter, single sentences entries. There are some "multi-sentence" graphs in the training corpus but multi-sentence is generally a very small number, not a full paragraph of text. The models work best one sentence at a time. The bart-large model itself is limited to 1024 tokens so there is a hard-limit to size of output graph you can get. 
+
+If you want paragraph size AMR graphs, you'll have to look into something like [DocAMR](https://aclanthology.org/2022.naacl-main.256/). AMRLIB doesn't directly support this. IBM's github page may have code for this.
+
 ### AMR-2 vs AMR-3
 There are no amrlib models trained on AMR-2. AMR-3 contains all of AMR-2 plus corrections and additional graphs. This means there isn't much reason to train on it. When you are looking at parsing scores in the literature, be sure to look at which set they are using. AMR-3 has a more challenging test set and tends score a point or so lower than the older AMR-2 test set.
+
+### Text Generation
+As a quick not on text generation from AMR graphs... 
+
+The process to generate text from an AMR graphs is basically the same as described above. The only difference is that instead of translating from English to an AMR graph string, you're doing the reverse. AMRLIB has the `generate_t5` code to do this and has a separately released model.
+
+With transformer models, you can generally train them on multiple tasks and fine-tuning a single model to do both English to AMR and AMR to English is completely feasible. In amrlib I choose to keep the models separate for simplicity but others have released models that do both.
