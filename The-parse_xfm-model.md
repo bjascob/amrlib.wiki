@@ -35,6 +35,6 @@ If you want paragraph size AMR graphs, you'll have to look into something like [
 There are no amrlib models trained on AMR-2. AMR-3 contains all of AMR-2 plus corrections and additional graphs. This means there isn't much reason to train on it. When you are looking at parsing scores in the literature, be sure to look at which set they are using. AMR-3 has a more challenging test set and tends score a point or so lower than the older AMR-2 test set.
 
 ### Text Generation
-The process to generate text from an AMR graphs is basically the same as described above. The only difference is that instead of translating from English to an AMR graph string, you're doing the reverse. AMRLIB has the `generate_t5` code to do this and has a separately released model.
+The process to generate text from an AMR graphs is basically the same as described above. The only difference is that instead of translating from English to an AMR graph string, you're doing the reverse. AMRLIB has the `generate_xfm` code to do this and has a separately released model.
 
 With transformer models, you can generally train them on multiple tasks and fine-tuning a single model to do both English to AMR and AMR to English is completely feasible. In amrlib I choose to keep the models separate for simplicity but others have released models that do both.
